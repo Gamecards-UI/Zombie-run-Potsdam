@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 import { useSocketInit } from "./hooks/useSocket";
 import { useGameStore } from "./store/useGameStore";
 import LobbyScreen    from "./screens/LobbyScreen";
@@ -26,6 +27,7 @@ export default function App() {
       {screen === "spectator" && <SpectatorScreen  onEnd={handleEnd} />}
       {screen === "win"       && <WinScreen        onRestart={() => setScreen("lobby")} />}
       {screen === "lose"      && <LoseScreen       onRestart={() => setScreen("lobby")} />}
+      <SpeedInsights />
     </>
   );
 }
